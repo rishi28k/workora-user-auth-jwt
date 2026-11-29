@@ -4,3 +4,8 @@ node_modules/
 *.sqlite
 .DS_Store
 npm-debug.log*
+node_modules/
+.env
+*.db
+*.db-shm
+*.db-wal
