@@ -19,7 +19,10 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
 }
 
 // SQLite is built into Node.js 24: no native SQLite npm package or compiler needed.
-const db = new DatabaseSync(path.join(__dirname, "workora-auth.db"));
+const DB_PATH = process.env.DATABASE_PATH ||
+  path.join(__dirname, "workora-auth.db");
+
+const db = new DatabaseSync(DB_PATH);
 db.exec("PRAGMA journal_mode = WAL;");
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -207,7 +210,7 @@ app.use((error, _req, res, _next) => {
   res.status(500).json({ success: false, message: "Internal server error." });
 });
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`Workora Auth app running at http://localhost:${PORT}`);
 });
 
